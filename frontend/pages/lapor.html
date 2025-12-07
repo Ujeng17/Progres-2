@@ -1,0 +1,70 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buat Laporan</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="../css/style.css"></head><body><aside class="sidebar"><h1 class="text-xl font-bold">SiTanggap Desa</h1><nav class="mt-6"><a href="/pages/dashboard.html" class="menu-item">🏠 Dashboard</a><a href="/pages/lapor.html" class="menu-item">📝 Buat Laporan</a><a href="/pages/riwayat.html" class="menu-item">📄 Riwayat</a><a href="/pages/chat.html" class="menu-item">💬 Chat</a><a href="/pages/profile.html" class="menu-item">👤 Profil</a></nav></aside><main class="main"><div class="container"><h1 class="text-2xl font-bold">Buat Laporan</h1><form id="formLaporan" class="glass p-6 rounded max-w-2xl mt-4"><label>Judul<input name="judul" required class="w-full p-3 mt-2 bg-transparent"></label><label class="block mt-3">Deskripsi<textarea name="deskripsi" rows="6" required class="w-full p-3 mt-2 bg-transparent"></textarea></label><label class="block mt-3">Lokasi<input name="lokasi" class="w-full p-3 mt-2 bg-transparent"></label><div class="mt-4"><button type="submit" class="p-3 neon rounded">Kirim</button></div></form></div></main><script type="module">import { submitReport } from '../js/laporan.js'; const form=document.getElementById('formLaporan'); form.addEventListener('submit', async (e)=>{ e.preventDefault(); await submitReport(form); });</script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiTanggap — Buat Laporan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flex">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar p-6 flex flex-col gap-6">
+    <div class="sidebar-brand">
+      <h1 class="text-xl font-bold">SiTanggap Desa</h1>
+      <p class="text-xs text-gray-400">Warga</p>
+    </div>
+
+    <nav class="flex-1 mt-4">
+      <ul class="space-y-2">
+        <li><a href="dashboard.html" class="menu-item"><span class="menu-icon">🏠</span>Dashboard</a></li>
+        <li><a href="laporan.html" class="menu-item"><span class="menu-icon">📝</span>Buat Laporan</a></li>
+        <li><a href="riwayat.html" class="menu-item"><span class="menu-icon">📄</span>Riwayat Laporan</a></li>
+        <li><a href="chat.html" class="menu-item"><span class="menu-icon">💬</span>Chat</a></li>
+        <li><a href="profile.html" class="menu-item"><span class="menu-icon">👤</span>Profile</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 content">
+
+    <h1 class="text-2xl font-bold mb-6">Buat Laporan Baru</h1>
+
+    <form class="glass p-6 rounded-xl max-w-2xl space-y-5">
+
+      <!-- JUDUL -->
+      <div>
+        <p class="text-gray-300 mb-2">Judul Laporan</p>
+        <input class="w-full p-3 rounded bg-transparent border border-white/10"
+               placeholder="Masukkan judul laporan">
+      </div>
+
+      <!-- DESKRIPSI -->
+      <div>
+        <p class="text-gray-300 mb-2">Deskripsi</p>
+        <textarea class="w-full p-3 rounded bg-transparent border border-white/10"
+                  rows="5" placeholder="Jelaskan detail kejadian"></textarea>
+      </div>
+
+      <!-- LOKASI -->
+      <div>
+        <p class="text-gray-300 mb-2">Lokasi Kejadian</p>
+        <input class="w-full p-3 rounded bg-transparent border border-white/10"
+               placeholder="Contoh: RT 04 / Dekat Pos ronda">
+      </div>
+
+      <!-- BUTTON -->
+      <button class="px-6 py-3 rounded-lg bg-green-400 text-black font-semibold">
+        Kirim Laporan
+      </button>
+
+    </form>
+
+  </main>
+
+</body>
+</html>

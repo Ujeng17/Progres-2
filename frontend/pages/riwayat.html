@@ -1,0 +1,58 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riwayat</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="../css/style.css"></head><body><aside class="sidebar"><h1 class="text-xl font-bold">SiTanggap Desa</h1><nav class="mt-6"><a href="/pages/dashboard.html" class="menu-item">🏠 Dashboard</a><a href="/pages/lapor.html" class="menu-item">📝 Buat Laporan</a><a href="/pages/riwayat.html" class="menu-item">📄 Riwayat</a><a href="/pages/chat.html" class="menu-item">💬 Chat</a><a href="/pages/profile.html" class="menu-item">👤 Profil</a></nav></aside><main class="main"><div class="container"><h1 class="text-2xl font-bold">Riwayat Laporan</h1><section id="daftarLaporan" class="space-y-4 mt-4"></section></div></main><script type="module">import { loadRiwayat } from '../js/riwayat.js'; loadRiwayat('daftarLaporan');</script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Laporan — SiTanggap Desa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="flex">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar p-6 flex flex-col gap-6">
+    <h1 class="text-xl font-bold">SiTanggap Desa</h1>
+    <nav class="flex-1 mt-4">
+      <ul class="space-y-2">
+        <li><a href="dashboard.html" class="menu-item">🏠 Dashboard</a></li>
+        <li><a href="buat-laporan.html" class="menu-item">📝 Buat Laporan</a></li>
+        <li><a href="riwayat-laporan.html" class="menu-item active">📄 Riwayat Laporan</a></li>
+        <li><a href="chat.html" class="menu-item">💬 Chat Petugas</a></li>
+        <li><a href="profile.html" class="menu-item">👤 Profil Saya</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 p-10">
+
+    <h1 class="text-3xl font-bold mb-6">Riwayat Laporan Saya</h1>
+
+    <div class="space-y-4">
+
+      <!-- ITEM 1 -->
+      <div class="card">
+        <p class="font-semibold text-lg">Pohon Tumbang Dekat Mushola</p>
+        <p class="text-sm mt-1">
+          Status:
+          <span style="color: #facc15; font-weight: 600;">Diproses</span>
+        </p>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="card">
+        <p class="font-semibold text-lg">Got Tersumbat</p>
+        <p class="text-sm mt-1">
+          Status:
+          <span style="color: #4ade80; font-weight: 600;">Selesai</span>
+        </p>
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

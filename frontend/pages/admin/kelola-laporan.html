@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Kelola Laporan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg: #05060b;
+      --panel: rgba(13, 18, 36, 0.55);
+    }
+
+    body {
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent),
+                  radial-gradient(800px 400px at 90% 90%, rgba(139,92,246,0.04), transparent),
+                  var(--bg);
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar {
+      width: 260px;
+      min-height: 100vh;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border-right: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #d6d6d6;
+      transition: 0.2s;
+    }
+
+    .menu-item:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateX(4px);
+    }
+
+    .menu-icon {
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+
+<body class="text-gray-100 flex">
+
+<!-- SIDEBAR -->
+<aside class="sidebar p-6 flex flex-col gap-6">
+  <div>
+    <h1 class="text-xl font-bold text-white">SiTanggap Desa</h1>
+    <p class="text-xs text-gray-400">Admin Panel</p>
+  </div>
+
+  <nav class="flex-1">
+    <ul class="space-y-2">
+
+      <li>
+        <a href="admin-dashboard.html" class="menu-item">
+          <span class="menu-icon">📊</span>
+          <span>Dashboard Admin</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="admin-laporan.html" class="menu-item bg-white/5">
+          <span class="menu-icon">📝</span>
+          <span>Kelola Laporan</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="admin-user.html" class="menu-item">
+          <span class="menu-icon">👥</span>
+          <span>Kelola User</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="admin-chat.html" class="menu-item">
+          <span class="menu-icon">💬</span>
+          <span>Chat Warga</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="admin-profile.html" class="menu-item">
+          <span class="menu-icon">👤</span>
+          <span>Profil Admin</span>
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+
+  <div class="text-sm text-gray-400">
+    Login sebagai <b class="text-white">Admin</b>
+  </div>
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="flex-1 p-10">
+
+  <h2 class="text-3xl font-bold mb-2">Kelola Laporan</h2>
+  <p class="text-gray-300 mb-8">Daftar laporan warga dan status penanganan.</p>
+
+  <!-- TABEL LAPORAN -->
+  <div class="glass rounded-xl p-6 overflow-x-auto">
+
+    <table class="w-full text-sm">
+      <thead class="text-gray-300">
+        <tr>
+          <th class="p-3 text-left">Judul Laporan</th>
+          <th class="p-3 text-left">Pelapor</th>
+          <th class="p-3 text-left">Tanggal</th>
+          <th class="p-3 text-left">Status</th>
+          <th class="p-3 text-left">Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody class="text-gray-200">
+
+        <tr class="border-t border-gray-700/40">
+          <td class="p-3">Lampu Jalan Mati</td>
+          <td class="p-3">Budi Santoso</td>
+          <td class="p-3">12 Jan 2025</td>
+          <td class="p-3 text-yellow-300 font-semibold">Diproses</td>
+          <td class="p-3 flex gap-2">
+
+            <button class="px-3 py-1 bg-blue-500 rounded text-white text-xs">Detail</button>
+            <button class="px-3 py-1 bg-green-500 rounded text-white text-xs">Selesai</button>
+            <button class="px-3 py-1 bg-red-500 rounded text-white text-xs">Hapus</button>
+
+          </td>
+        </tr>
+
+        <tr class="border-t border-gray-700/40">
+          <td class="p-3">Pohon Tumbang</td>
+          <td class="p-3">Siti Aminah</td>
+          <td class="p-3">10 Jan 2025</td>
+          <td class="p-3 text-green-300 font-semibold">Selesai</td>
+          <td class="p-3 flex gap-2">
+            <button class="px-3 py-1 bg-blue-500 rounded text-white text-xs">Detail</button>
+            <button class="px-3 py-1 bg-red-500 rounded text-white text-xs">Hapus</button>
+          </td>
+        </tr>
+
+        <tr class="border-t border-gray-700/40">
+          <td class="p-3">Sampah Menumpuk</td>
+          <td class="p-3">Rizky Ramadhan</td>
+          <td class="p-3">6 Jan 2025</td>
+          <td class="p-3 text-red-300 font-semibold">Belum Diproses</td>
+          <td class="p-3 flex gap-2">
+
+            <button class="px-3 py-1 bg-blue-500 rounded text-white text-xs">Detail</button>
+            <button class="px-3 py-1 bg-yellow-500 rounded text-white text-xs">Proses</button>
+            <button class="px-3 py-1 bg-red-500 rounded text-white text-xs">Hapus</button>
+
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</main>
+
+</body>
+</html>
